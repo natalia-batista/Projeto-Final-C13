@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "author": "Projeto Controle Fuzzy",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_sp",
+      "top": 209.9,
+      "left": 191.8,
+      "attrs": { "label": "Setpoint (SP)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_dist",
+      "top": 238.7,
+      "left": -105.8,
+      "attrs": { "label": "Perturbacao (Carga)" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_valvula",
+      "top": -88.4,
+      "left": 182.4,
+      "attrs": { "label": "Valvula/Bomba" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bomba",
+      "top": 63.6,
+      "left": 205.4,
+      "attrs": { "color": "green", "label": "Inflando", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alivio",
+      "top": 63.6,
+      "left": 263,
+      "attrs": { "color": "red", "label": "Alivio", "flip": "1" }
+    }
+  ],
+  "connections": [
+    [ "servo_valvula:PWM", "esp:D18", "green", [ "h-55.2", "v1.8" ] ],
+    [ "pot_dist:SIG", "esp:D35", "green", [ "v19.2", "h-58", "v-249.6" ] ],
+    [ "servo_valvula:GND", "esp:GND.1", "black", [ "h-7.2", "v-56", "h182.4", "v240" ] ],
+    [ "pot_dist:VCC", "esp:3V3", "red", [ "v9.6", "h181.6", "v-153.6" ] ],
+    [ "servo_valvula:V+", "esp:VIN", "red", [ "h-160.8", "v155.3" ] ],
+    [ "pot_dist:GND", "esp:GND.2", "black", [ "v9.6", "h-38.4", "v-163.2" ] ],
+    [ "pot_sp:GND", "esp:GND.1", "black", [ "v19.2", "h-57.6", "v-144" ] ],
+    [ "pot_sp:SIG", "esp:D34", "gold", [ "v-96", "h143.6", "v-307.2", "h-403.2", "v172.8" ] ],
+    [ "pot_sp:VCC", "esp:3V3", "red", [ "v38.4", "h-87.2", "v-153.6" ] ],
+    [ "led_bomba:A", "esp:D2", "green", [ "v0" ] ],
+    [ "led_bomba:C", "esp:GND.2", "black", [ "v0" ] ],
+    [ "led_alivio:A", "esp:D4", "red", [ "v0" ] ],
+    [ "led_alivio:C", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

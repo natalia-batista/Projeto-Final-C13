@@ -1,0 +1,853 @@
+[
+    {
+        "id": "c3cba6838738d5bb",
+        "type": "tab",
+        "label": "Fluxo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b70f9824952b464d",
+        "type": "tab",
+        "label": "C213 | Colchao - MQTT exclusivo",
+        "disabled": false,
+        "info": "Telemetria exclusiva do ESP32 via MQTT. Sem simulador local. Dados de projeto academico, nao clinicos."
+    },
+    {
+        "id": "25b71c1f051444c2",
+        "type": "ui-base",
+        "name": "Colchão inteligente | C213",
+        "path": "/colchao-real",
+        "includeClientData": false,
+        "acceptsClientConfig": [],
+        "showPathInSidebar": false,
+        "navigationStyle": "temporary",
+        "titleBarStyle": "fixed",
+        "showReconnectNotification": true,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "5249e4d4b72542b3",
+        "type": "ui-theme",
+        "name": "C213 - azul e verde",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#146a79",
+            "bgPage": "#f1f5f7",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d5e1e5"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "10px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "272476f6b61543f1",
+        "type": "ui-page",
+        "name": "Monitoramento",
+        "ui": "25b71c1f051444c2",
+        "path": "/monitoramento",
+        "icon": "monitor-heart",
+        "layout": "grid",
+        "theme": "5249e4d4b72542b3",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "dea7f5aff8c34128",
+        "type": "ui-group",
+        "name": "Controle e conexão MQTT",
+        "page": "272476f6b61543f1",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "ce74aecc8d1e4531",
+        "type": "ui-group",
+        "name": "Variáveis do sistema",
+        "page": "272476f6b61543f1",
+        "width": 12,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "fc5e6494a6604676",
+        "type": "ui-group",
+        "name": "Resposta temporal | últimos 5 minutos",
+        "page": "272476f6b61543f1",
+        "width": 12,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "c0f83541273d4b00",
+        "type": "mqtt-broker",
+        "name": "Mosquitto público C213",
+        "broker": "test.mosquitto.org",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "30",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "817fceaf078c416f",
+        "type": "function",
+        "z": "b70f9824952b464d",
+        "name": "Validar SP e encaminhar",
+        "func": "const sp = Number(msg.payload);\nif (![30,50,80].includes(sp)) { node.warn('SP inválido'); return null; }\nreturn {topic:'c213/colchao-7c41b9/setpoint',payload:String(sp)};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 240,
+        "wires": [
+            [
+                "8e17620fbfb147ac",
+                "f39419a0dc5a4a11"
+            ]
+        ]
+    },
+    {
+        "id": "8e17620fbfb147ac",
+        "type": "mqtt out",
+        "z": "b70f9824952b464d",
+        "name": "Enviar setpoint MQTT",
+        "topic": "c213/colchao-7c41b9/setpoint",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "c0f83541273d4b00",
+        "x": 790,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "f39419a0dc5a4a11",
+        "type": "debug",
+        "z": "b70f9824952b464d",
+        "name": "Comando enviado ao broker",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 790,
+        "y": 305,
+        "wires": []
+    },
+    {
+        "id": "caec28aaa482400e",
+        "type": "mqtt in",
+        "z": "b70f9824952b464d",
+        "name": "Telemetria ESP32",
+        "topic": "c213/colchao-7c41b9/telemetria",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "c0f83541273d4b00",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 100,
+        "wires": [
+            [
+                "000b5c1a310a4df1",
+                "6839dd02d53a4aa2"
+            ]
+        ]
+    },
+    {
+        "id": "000b5c1a310a4df1",
+        "type": "function",
+        "z": "b70f9824952b464d",
+        "name": "Validar pacote MQTT",
+        "func": "if (msg.topic !== 'c213/colchao-7c41b9/telemetria' || msg.retain === true) return null;\nlet p=msg.payload;\ntry { if(typeof p==='string'||Buffer.isBuffer(p)) p=JSON.parse(p.toString()); } catch(e) {node.warn('JSON inválido');return null;}\nconst keys=['sp','pv','erro','deltaErro','perturbacao','atuacao'];\nif (!p || !keys.every(k=>typeof p[k]==='number' && Number.isFinite(p[k])) || ![30,50,80].includes(p.sp)) {node.warn('Telemetria inválida');return null;}\nconst now=Date.now();\nflow.set('c213LastRx',now);\nnode.status({fill:'green',shape:'dot',text:'SP '+p.sp+' | PV '+p.pv.toFixed(2)});\nconst modo=p.modo==='remoto'?'SP remoto':p.modo==='local'?'SP local':'modo não informado';\nreturn [{payload:p,topic:msg.topic,timestamp:now},{payload:'ESP32 via MQTT • '+modo+' • último pacote: '+new Date(now).toLocaleTimeString('pt-BR')}];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "flow.set('c213LastRx',0); node.status({fill:'yellow',shape:'ring',text:'aguardando telemetria'});",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 100,
+        "wires": [
+            [
+                "471317d2f90a4851"
+            ],
+            [
+                "6b3cf40b845d4b6a"
+            ]
+        ]
+    },
+    {
+        "id": "471317d2f90a4851",
+        "type": "function",
+        "z": "b70f9824952b464d",
+        "name": "Distribuir telemetria",
+        "func": "const p=msg.payload;\nconst f=(v,t)=>({payload:v,topic:t,timestamp:msg.timestamp});\nreturn [f(p.sp,'SP'),f(p.pv,'PV'),f(p.erro,'Erro'),f(p.deltaErro,'DeltaErro'),f(p.perturbacao,'Perturbação'),f(p.atuacao,'Alívio'),{payload:Math.abs(p.erro)<=2?'Dentro da tolerância (±2 mmHg)':'Fora da tolerância (±2 mmHg)'}];",
+        "outputs": 7,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 140,
+        "wires": [
+            [
+                "191a90d5d8f54f77",
+                "778d5be4a6ed4286",
+                "8f061460e46d46c4"
+            ],
+            [
+                "b8884caee0cf42d4",
+                "778d5be4a6ed4286"
+            ],
+            [
+                "93520304b4e44be9",
+                "039dc1f904f04d93"
+            ],
+            [
+                "e41f919708934764"
+            ],
+            [
+                "a4531f0ac89d44c5"
+            ],
+            [
+                "3ad4d5f55c224cc2",
+                "22fe307041d64601"
+            ],
+            [
+                "93fc9ce048a742dd"
+            ]
+        ]
+    },
+    {
+        "id": "6b3cf40b845d4b6a",
+        "type": "ui-text",
+        "z": "b70f9824952b464d",
+        "group": "dea7f5aff8c34128",
+        "order": 1,
+        "width": 12,
+        "height": 1,
+        "name": "Telemetria MQTT",
+        "label": "Telemetria MQTT",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "Helvetica",
+        "fontSize": 16,
+        "color": "#234451",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 760,
+        "y": 65,
+        "wires": []
+    },
+    {
+        "id": "93fc9ce048a742dd",
+        "type": "ui-text",
+        "z": "b70f9824952b464d",
+        "group": "dea7f5aff8c34128",
+        "order": 4,
+        "width": 12,
+        "height": 1,
+        "name": "Estado do controle",
+        "label": "Estado do controle",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "Helvetica",
+        "fontSize": 16,
+        "color": "#234451",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 365,
+        "wires": []
+    },
+    {
+        "id": "191a90d5d8f54f77",
+        "type": "ui-text",
+        "z": "b70f9824952b464d",
+        "group": "ce74aecc8d1e4531",
+        "order": 4,
+        "width": 4,
+        "height": 1,
+        "name": "SP atual (mmHg)",
+        "label": "SP atual (mmHg)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "Helvetica",
+        "fontSize": 16,
+        "color": "#234451",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 105,
+        "wires": []
+    },
+    {
+        "id": "93520304b4e44be9",
+        "type": "ui-text",
+        "z": "b70f9824952b464d",
+        "group": "ce74aecc8d1e4531",
+        "order": 5,
+        "width": 4,
+        "height": 1,
+        "name": "Erro (mmHg)",
+        "label": "Erro (mmHg)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "Helvetica",
+        "fontSize": 16,
+        "color": "#234451",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 185,
+        "wires": []
+    },
+    {
+        "id": "e41f919708934764",
+        "type": "ui-text",
+        "z": "b70f9824952b464d",
+        "group": "ce74aecc8d1e4531",
+        "order": 6,
+        "width": 4,
+        "height": 1,
+        "name": "ΔE (mmHg/amostra)",
+        "label": "ΔE (mmHg/amostra)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "Helvetica",
+        "fontSize": 16,
+        "color": "#234451",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 225,
+        "wires": []
+    },
+    {
+        "id": "8f061460e46d46c4",
+        "type": "ui-dropdown",
+        "z": "b70f9824952b464d",
+        "group": "dea7f5aff8c34128",
+        "name": "Selecionar setpoint",
+        "label": "Solicitar setpoint ao ESP32",
+        "tooltip": "",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "30 mmHg",
+                "value": "30",
+                "type": "num"
+            },
+            {
+                "label": "50 mmHg",
+                "value": "50",
+                "type": "num"
+            },
+            {
+                "label": "80 mmHg",
+                "value": "80",
+                "type": "num"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "typeIsComboBox": false,
+        "msgTrigger": "onChange",
+        "x": 180,
+        "y": 240,
+        "wires": [
+            [
+                "817fceaf078c416f"
+            ]
+        ]
+    },
+    {
+        "id": "b8884caee0cf42d4",
+        "type": "ui-gauge",
+        "z": "b70f9824952b464d",
+        "name": "Pressão atual",
+        "group": "ce74aecc8d1e4531",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Pressão atual",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "mmHg",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "color": "#267dba",
+                "from": 20
+            }
+        ],
+        "min": 20,
+        "max": 108,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1050,
+        "y": 145,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3ad4d5f55c224cc2",
+        "type": "ui-gauge",
+        "z": "b70f9824952b464d",
+        "name": "Alívio pneumático",
+        "group": "ce74aecc8d1e4531",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Alívio pneumático",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "color": "#16877d",
+                "from": 0
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1050,
+        "y": 305,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a4531f0ac89d44c5",
+        "type": "ui-gauge",
+        "z": "b70f9824952b464d",
+        "name": "Perturbação",
+        "group": "ce74aecc8d1e4531",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Perturbação",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "mmHg",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "color": "#8a6ab2",
+                "from": 0
+            }
+        ],
+        "min": 0,
+        "max": 8,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1050,
+        "y": 265,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "778d5be4a6ed4286",
+        "type": "ui-chart",
+        "z": "b70f9824952b464d",
+        "group": "fc5e6494a6604676",
+        "name": "Pressão e setpoint",
+        "label": "Pressão e setpoint",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "mmHg",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": 20,
+        "ymax": 108,
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 0,
+        "showLegend": true,
+        "removeOlder": 5,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#cf8130",
+            "#267dba",
+            "#16877d"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 12,
+        "height": 5,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1050,
+        "y": 430,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "039dc1f904f04d93",
+        "type": "ui-chart",
+        "z": "b70f9824952b464d",
+        "group": "fc5e6494a6604676",
+        "name": "Erro de pressão",
+        "label": "Erro de pressão",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "mmHg",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": -60,
+        "ymax": 78,
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 0,
+        "showLegend": true,
+        "removeOlder": 5,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#9b64ae",
+            "#267dba"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 4,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1050,
+        "y": 475,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "22fe307041d64601",
+        "type": "ui-chart",
+        "z": "b70f9824952b464d",
+        "group": "fc5e6494a6604676",
+        "name": "Atuação de alívio",
+        "label": "Atuação de alívio",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "%",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": 0,
+        "ymax": 100,
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 0,
+        "showLegend": true,
+        "removeOlder": 5,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#16877d",
+            "#267dba"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 4,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1050,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "daade4e4c44c4786",
+        "type": "comment",
+        "z": "b70f9824952b464d",
+        "name": "MQTT exclusivo | ESP32",
+        "info": "Broker publico test.mosquitto.org:1883. Topicos c213/colchao-7c41b9/telemetria e /setpoint. Sem geracao local de amostras. O monitor verifica somente o tempo desde o ultimo pacote. Apenas dados simulados; sem TLS ou autenticacao.",
+        "x": 210,
+        "y": 45,
+        "wires": []
+    },
+    {
+        "id": "489e6224f3c549b7",
+        "type": "inject",
+        "z": "b70f9824952b464d",
+        "name": "Retomar potenciômetro (ESP32)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "local",
+        "payloadType": "str",
+        "x": 190,
+        "y": 300,
+        "wires": [
+            [
+                "8e17620fbfb147ac"
+            ]
+        ]
+    },
+    {
+        "id": "1bc50c2fda534b86",
+        "type": "inject",
+        "z": "b70f9824952b464d",
+        "name": "Verificar ausência de pacotes",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "",
+        "payloadType": "str",
+        "x": 190,
+        "y": 180,
+        "wires": [
+            [
+                "9c9765fd6e2c4690"
+            ]
+        ]
+    },
+    {
+        "id": "9c9765fd6e2c4690",
+        "type": "function",
+        "z": "b70f9824952b464d",
+        "name": "Monitor de telemetria (5 s)",
+        "func": "const last=flow.get('c213LastRx')||0;\nif (last && Date.now()-last <= 5000) return null;\nconst text=last?'SEM TELEMETRIA NOVA — últimos valores abaixo estão desatualizados (último pacote: '+new Date(last).toLocaleTimeString('pt-BR')+')':'AGUARDANDO ESP32 — nenhum pacote MQTT válido recebido; indicadores ainda sem dados';\nnode.status({fill:'red',shape:'ring',text:last?'sem pacotes há mais de 5 s':'aguardando ESP32'});\nreturn [{payload:text},{payload:'Sem dados atuais — não avaliar o controle'}];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 180,
+        "wires": [
+            [
+                "6b3cf40b845d4b6a"
+            ],
+            [
+                "93fc9ce048a742dd"
+            ]
+        ]
+    },
+    {
+        "id": "6839dd02d53a4aa2",
+        "type": "debug",
+        "z": "b70f9824952b464d",
+        "name": "Telemetria MQTT bruta",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 60,
+        "wires": []
+    }
+]
