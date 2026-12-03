@@ -2,6 +2,8 @@
 
 Projeto acadêmico da disciplina C213, desenvolvido para simular o controle automático de pressão de um colchão inteligente utilizando ESP32, lógica Fuzzy e monitoramento pelo Node-RED.
 
+Assista a apresentação do projeto: [https://youtu.be/ME_RQUlv8c8]
+
 ## Objetivo
 
 Manter a pressão do colchão próxima ao valor definido pelo usuário (setpoint), mesmo na presença de perturbações que representam variações de carga sobre o sistema.
