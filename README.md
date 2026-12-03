@@ -4,6 +4,11 @@ Projeto acadêmico da disciplina C213, desenvolvido para simular o controle auto
 
 Assista a apresentação do projeto: [https://youtu.be/ME_RQUlv8c8]
 
+Alunas: 
+Aline dos Santos
+Isabel Francine Mendes
+Natália Batista
+
 ## Objetivo
 
 Manter a pressão do colchão próxima ao valor definido pelo usuário (setpoint), mesmo na presença de perturbações que representam variações de carga sobre o sistema.
